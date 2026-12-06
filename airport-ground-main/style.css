@@ -1,0 +1,292 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #08131f;
+    color: #eaf4ff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #102438;
+    padding: 20px;
+    border: 1px solid #24445e;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    color: #53d6ff;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #8ca9c1;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+}
+
+.stats div {
+    background: #071522;
+    border: 1px solid #28465e;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-align: center;
+    color: #91adc5;
+}
+
+.stats span {
+    display: block;
+    color: #53d6ff;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 18px;
+}
+
+.game-area {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #294a62;
+    border-radius: 12px;
+    background: #152b25;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.control-panel {
+    background: #102438;
+    border: 1px solid #24445e;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.control-panel h2 {
+    font-size: 18px;
+    color: #53d6ff;
+    margin-bottom: 20px;
+}
+
+.control-panel h3 {
+    color: #eaf4ff;
+    font-size: 14px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+.control-panel p,
+.control-panel li {
+    color: #9bb4c9;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.control-panel ul {
+    padding-left: 18px;
+}
+
+.status-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #071522;
+    padding: 12px;
+    border-radius: 8px;
+    color: #71f5b4;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #71f5b4;
+    box-shadow: 0 0 10px #71f5b4;
+}
+
+.small {
+    font-size: 11px !important;
+    color: #718da6 !important;
+}
+
+.keys {
+    margin: 12px 0;
+}
+
+.key-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.key {
+    width: 35px;
+    height: 35px;
+    background: #1b3b53;
+    border: 1px solid #3b6785;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #53d6ff;
+    font-weight: bold;
+}
+
+.message {
+    margin-top: 20px;
+    padding: 12px;
+    background: #071522;
+    border-left: 3px solid #53d6ff;
+    color: #53d6ff;
+    font-size: 12px;
+    line-height: 1.5;
+    border-radius: 4px;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(4, 14, 25, 0.88);
+    text-align: center;
+    padding: 20px;
+}
+
+.overlay h2 {
+    font-size: 32px;
+    color: #53d6ff;
+    margin-bottom: 15px;
+}
+
+.overlay p {
+    color: #b3c9dc;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #53d6ff;
+    color: #071522;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #a1edff;
+    transform: scale(1.04);
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    margin-top: 18px;
+    background: #102438;
+    padding: 15px 20px;
+    border-radius: 10px;
+    color: #6e91aa;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+footer span {
+    color: #53d6ff;
+}
+
+@media (max-width: 900px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stats {
+        flex-wrap: wrap;
+    }
+
+    .control-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .control-panel h2,
+    .status-box,
+    .message {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .stats {
+        gap: 5px;
+    }
+
+    .stats div {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .stats span {
+        font-size: 18px;
+    }
+
+    .control-panel {
+        display: block;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}

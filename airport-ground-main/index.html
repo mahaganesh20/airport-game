@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Ground - G0283</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <header>
+            <div>
+                <h1>✈ AIRPORT GROUND</h1>
+                <p>G0283 • Airport Ground Simulation</p>
+            </div>
+
+            <div class="stats">
+                <div>Score <span id="score">0</span></div>
+                <div>Flights <span id="flights">0</span></div>
+                <div>Time <span id="time">120</span>s</div>
+            </div>
+        </header>
+
+        <div class="game-layout">
+            <div class="game-area">
+                <canvas id="gameCanvas" width="960" height="600"></canvas>
+
+                <div id="startScreen" class="overlay">
+                    <h2>Airport Ground Control</h2>
+                    <p>Manage aircraft and ground vehicles safely.</p>
+                    <button id="startBtn">START SIMULATION</button>
+                </div>
+
+                <div id="gameOverScreen" class="overlay hidden">
+                    <h2>Simulation Complete</h2>
+                    <p id="finalScore">Your score: 0</p>
+                    <button id="restartBtn">PLAY AGAIN</button>
+                </div>
+            </div>
+
+            <aside class="control-panel">
+                <h2>CONTROL TOWER</h2>
+
+                <div class="status-box">
+                    <span class="status-dot"></span>
+                    <span id="status">SYSTEM READY</span>
+                </div>
+
+                <h3>Aircraft Control</h3>
+                <p>Click on the taxiway to guide the aircraft.</p>
+                <p class="small">Aircraft follows your selected destination.</p>
+
+                <h3>Ground Vehicle</h3>
+                <div class="keys">
+                    <div class="key-row">
+                        <span></span><span class="key">W</span><span></span>
+                    </div>
+                    <div class="key-row">
+                        <span class="key">A</span>
+                        <span class="key">S</span>
+                        <span class="key">D</span>
+                    </div>
+                </div>
+                <p class="small">Use WASD to drive the service vehicle.</p>
+
+                <h3>Mission</h3>
+                <ul>
+                    <li>Guide aircraft to the terminal.</li>
+                    <li>Keep vehicles away from aircraft.</li>
+                    <li>Avoid collisions.</li>
+                    <li>Complete as many flights as possible.</li>
+                </ul>
+
+                <div class="message" id="message">
+                    Awaiting simulation start...
+                </div>
+            </aside>
+        </div>
+
+        <footer>
+            G0283 AIRPORT GROUND SIMULATION
+            <span>SAFE OPERATIONS • CONTROL • PRECISION</span>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
